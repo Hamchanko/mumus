@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VR Hamster - hamchan</title>
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- A-Frame Library -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <!-- A-Frame Component for AR Hit Test (Often built-in for WebXR but explicit extras help) -->
+</head>
+<body>
+    <!-- UI Overlay -->
+    <div id="overlay">
+        <h1>VR Hamster</h1>
+        <button id="start-btn">Start Experience</button>
+        <p class="instruction">Meta Quest Browserで開いてください</p>
+    </div>
+
+    <!-- A-Frame Scene -->
+    <!-- built-in webxr system handles AR features. 
+         'requiredFeatures: hit-test' is crucial for detecting floor. 
+         'optionalFeatures: dom-overlay' allows 2D UI on top of AR. -->
+    <a-scene 
+        webxr="requiredFeatures: hit-test, local-floor; optionalFeatures: dom-overlay; overlayElement: #overlay"
+        vr-mode-ui="enabled: false"
+        renderer="colorManagement: true; physicallyCorrectLights: true;">
+        
+        <a-assets>
+            <!-- Assets can be loaded here -->
+        </a-assets>
+
+        <!-- Lighting -->
+        <a-light type="directional" intensity="1" position="-1 1 0"></a-light>
+        <a-light type="ambient" intensity="0.5"></a-light>
+
+        <!-- AR Hit Test Reticle (Target marker) -->
+        <!-- This entity will follow the floor where the user points -->
+        <a-entity id="reticle" 
+                  geometry="primitive: ring; radiusInner: 0.1; radiusOuter: 0.15;" 
+                  rotation="-90 0 0" 
+                  material="color: white; shader: flat; transparent: true; opacity: 0.5"
+                  visible="false"></a-entity>
+
+        <!-- Hamster Container -->
+        <a-entity id="hamster-container"></a-entity>
+
+    </a-scene>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
